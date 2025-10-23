@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}项目展示 - 个人网站{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">项目展示</h1>
+
+<div class="row">
+    {% for project in projects %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card project-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ project.title }}</h5>
+                <p class="card-text">{{ project.description }}</p>
+                <a href="{{ project.link }}" class="btn btn-primary" target="_blank">查看项目</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

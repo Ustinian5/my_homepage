@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}联系我 - 个人网站{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">联系我</h1>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <h2>联系方式</h2>
+        <p>如果您有任何问题或合作意向，请随时通过以下方式联系我：</p>
+        
+        <div class="mb-3">
+            <i class="fas fa-envelope me-2"></i> 电子邮箱：<a href="mailto:your.email@example.com">your.email@example.com</a>
+        </div>
+        
+        <div class="mb-3">
+            <i class="fas fa-phone me-2"></i> 电话：+86 123 4567 8910
+        </div>
+        
+        <div class="mb-3">
+            <i class="fas fa-map-marker-alt me-2"></i> 地址：中国某省某市
+        </div>
+        
+        <h3 class="mt-4">社交媒体</h3>
+        <div class="social-links mt-3">
+            <a href="https://github.com/yourusername" target="_blank" class="me-3"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://linkedin.com/in/yourusername" target="_blank" class="me-3"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="contact-form">
+            <h2>发送留言</h2>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                
+                <div class="mb-3">
+                    {{ form.name.label(class="form-label") }}
+                    {{ form.name(class="form-control") }}
+                    {% if form.name.errors %}
+                        <div class="text-danger">
+                            {% for error in form.name.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control") }}
+                    {% if form.email.errors %}
+                        <div class="text-danger">
+                            {% for error in form.email.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.message.label(class="form-label") }}
+                    {{ form.message(class="form-control", rows=5) }}
+                    {% if form.message.errors %}
+                        <div class="text-danger">
+                            {% for error in form.message.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-primary") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

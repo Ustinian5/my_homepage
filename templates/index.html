@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}首页 - 个人网站{% endblock %}
+
+{% block content %}
+<section class="hero text-center">
+    <div class="container">
+        <h1>欢迎来到我的个人网站</h1>
+        <p class="lead">我是一名热爱技术的开发者，专注于创造有价值的数字体验</p>
+        <div class="mt-4">
+            <a href="{{ url_for('about') }}" class="btn btn-primary me-2">了解更多</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline-primary">联系我</a>
+        </div>
+    </div>
+</section>
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4">
+            <i class="fas fa-user-circle fa-3x mb-3 text-primary"></i>
+            <div class="card-body">
+                <h3 class="card-title">关于我</h3>
+                <p class="card-text">了解我的背景、技能和专业经验。</p>
+                <a href="{{ url_for('about') }}" class="btn btn-sm btn-outline-primary">查看详情</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4">
+            <i class="fas fa-code fa-3x mb-3 text-primary"></i>
+            <div class="card-body">
+                <h3 class="card-title">项目展示</h3>
+                <p class="card-text">浏览我的项目作品集和技术成果。</p>
+                <a href="{{ url_for('projects') }}" class="btn btn-sm btn-outline-primary">查看详情</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4">
+            <i class="fas fa-envelope fa-3x mb-3 text-primary"></i>
+            <div class="card-body">
+                <h3 class="card-title">联系我</h3>
+                <p class="card-text">有任何问题或合作意向？请随时联系我。</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-primary">联系方式</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
